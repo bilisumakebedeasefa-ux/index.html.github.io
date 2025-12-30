@@ -1,0 +1,253 @@
+/* Apply to all elements on the page */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* PAGE BACKGROUND */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    padding: 20px; /* Add space around edges on small screens */
+}
+
+/*MAIN CALCULATOR CONTAINER  */
+.calculator {
+    background-color: #2c3e50; 
+    border-radius: 15px; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); 
+    width: 460px; 
+    overflow: hidden; 
+}
+
+/*DISPLAY SECTION STYLES*/
+.display-container {
+    background-color: #1a252f; 
+    color: white;
+    padding: 20px;
+    text-align: right; 
+    min-height: 140px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    border-bottom: 1px solid #34495e; 
+    position: relative; 
+}
+
+.previous-operand {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.7); 
+    min-height: 27px; 
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+.current-operand {
+    font-size: 2.5rem; 
+    font-weight: 500;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+.memory-indicator {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: #1abc9c; 
+    font-size: 0.8rem;
+}
+
+.angle-indicator {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #9b59b6; 
+    font-size: 0.8rem;
+}
+
+/*CALCULATOR HEADER*/
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #34495e;
+    border-bottom: 1px solid #4a6378; 
+}
+
+.calculator-title {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/*MODE TOGGLE BUTTONS  */
+.mode-toggle {
+    display: flex;
+    gap: 10px; 
+}
+
+.toggle-btn {
+    padding: 5px 15px;
+    background-color: #3498db; 
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.toggle-btn.active {
+    background-color: #2980b9; 
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3); 
+}
+
+/* BUTTON GRID LAYOUT */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px; 
+    padding: 15px;
+}
+
+/* BUTTON BASE STYLES */
+button {
+    border: none;
+    padding: 12px 5px;
+    font-size: 0.9rem;
+    cursor: pointer; 
+    background-color: #34495e; 
+    color: white;
+    border-radius: 6px;
+    transition: all 0.2s ease; 
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1); 
+}
+
+/* BUTTON HOVER EFFECTS */
+button:hover {
+    background-color: #4a6378; 
+    transform: translateY(-1px); 
+}
+
+/* BUTTON PRESS EFFECT */
+button:active {
+    transform: translateY(1px); 
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* BUTTON COLOR CLASSES */
+.number {
+    background-color: #2c3e50;
+}
+.number:hover {
+    background-color: #3d5166;
+}
+
+/* Basic operators (+, -, ×, ÷) */
+.operator {
+    background-color: #3498db; 
+}
+.operator:hover {
+    background-color: #2980b9;
+}
+
+/* Clear/Delete functions */
+.function {
+    background-color: #e74c3c; 
+}
+.function:hover {
+    background-color: #c0392b;
+}
+
+/* Scientific functions */
+.scientific {
+    background-color: #9b59b6; 
+}
+.scientific:hover {
+    background-color: #8e44ad;
+}
+
+/* Equals button */
+.equals {
+    background-color: #2ecc71; 
+}
+.equals:hover {
+    background-color: #27ae60;
+}
+
+/* Clear button (AC) */
+.clear {
+    background-color: #e67e22;
+}
+.clear:hover {
+    background-color: #d35400;
+}
+
+/* Delete button (DEL) */
+.delete {
+    background-color: #e74c3c; 
+}
+.delete:hover {
+    background-color: #c0392b;
+}
+
+/* Memory function buttons */
+.memory {
+    background-color: #16a085; 
+}
+.memory:hover {
+    background-color: #1abc9c;
+}
+
+/* Special functions*/
+.special {
+    background-color: #f39c12; 
+}
+.special:hover {
+    background-color: #d68910;
+}
+
+/* Advanced functions */
+.advanced {
+    background-color: #8e44ad; 
+}
+.advanced:hover {
+    background-color: #7d3c98;
+}
+
+/* Statistical functions */
+.statistical {
+    background-color: #27ae60; 
+}
+.statistical:hover {
+    background-color: #229954;
+}
+
+/* Make buttons span multiple columns */
+.span-2 {
+    grid-column: span 2; 
+}
+
+.span-3 {
+    grid-column: span 3;
+}
+
+/*  UTILITY CLASSES */
+.hidden {
+    display: none; 
+}
+
+/* CALCULATOR FOOTER */
+.calculator-footer {
+    padding: 10px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+    background-color: #34495e;
+    border-top: 1px solid #4a6378;
+}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <!--HEAD SECTION -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+</head>
+<body>
+    <!-- MAIN CALCULATOR CONTAINER -->
+    <div class="calculator" id="calculator">
+        
+
+        <div class="calculator-header">
+            <div class="calculator-title">Scientific Calculator</div>
+            <div class="mode-toggle">
+                <button class="toggle-btn active" id="basic-mode">Basic</button>
+                <button class="toggle-btn" id="scientific-mode">Scientific</button>
+                <button class="toggle-btn" id="advanced-mode">Advanced</button>
+            </div>
+        </div>
+        
+        <!-- DISPLAY SECTION -->
+        <div class="display-container">
+            <div id="memory-indicator" class="memory-indicator hidden">M</div>
+            <div id="angle-indicator" class="angle-indicator">RAD</div>
+            <div class="previous-operand" id="previous-operand"></div>
+            <div class="current-operand" id="current-operand">0</div>
+        </div>
+        
+        <!-- BUTTON GRID -->
+        <div class="button-grid">
+            
+            <!-- ROW 1: Memory Functions (MC, MR, M+, M-, MS, AC) -->
+            <button class="memory" data-action="mc">MC</button>
+            <button class="memory" data-action="mr">MR</button>
+            <button class="memory" data-action="m-plus">M+</button>
+            <button class="memory" data-action="m-minus">M-</button>
+            <button class="memory" data-action="ms">MS</button>
+            <button class="clear" data-action="clear">AC</button>
+            
+            <!-- ROW 2: Delete, Constants, Division -->
+            <button class="delete" data-action="delete">DEL</button>
+            <button class="scientific" data-operation="pi">π</button>
+            <button class="scientific" data-operation="e">e</button>
+            <button class="scientific" data-operation="phi">φ</button>
+            <button class="scientific" data-operation="ee">EE</button>
+            <button class="operator" data-operation="÷">÷</button>
+            
+            <!-- ROW 3: Advanced Operations -->
+            <button class="scientific" data-operation="power">xʸ</button>
+            <button class="scientific" data-operation="sqrt">√</button>
+            <button class="scientific" data-operation="cbrt">∛</button>
+            <button class="scientific" data-operation="square">x²</button>
+            <button class="scientific" data-operation="cube">x³</button>
+            <button class="operator" data-operation="*">×</button>
+            
+            <!-- ROW 4: Trigonometric Functions -->
+            <button class="scientific" data-operation="sin">sin</button>
+            <button class="scientific" data-operation="cos">cos</button>
+            <button class="scientific" data-operation="tan">tan</button>
+            <!-- Hyperbolic functions (sinh, cosh, tanh) -->
+            <button class="scientific" data-operation="sinh">sinh</button>
+            <button class="scientific" data-operation="cosh">cosh</button>
+            <button class="scientific" data-operation="tanh">tanh</button>
+            
+            <!-- ROW 5: Inverse Trigonometric Functions -->
+            <button class="advanced" data-operation="asin">sin⁻¹</button>
+            <button class="advanced" data-operation="acos">cos⁻¹</button>
+            <button class="advanced" data-operation="atan">tan⁻¹</button>
+            <button class="advanced" data-operation="asinh">sinh⁻¹</button>
+            <button class="advanced" data-operation="acosh">cosh⁻¹</button>
+            <button class="advanced" data-operation="atanh">tanh⁻¹</button>
+            
+            <!-- ROW 6: Logarithmic Functions -->
+            <button class="scientific" data-operation="log">log</button>
+            <button class="scientific" data-operation="ln">ln</button>
+            <button class="scientific" data-operation="log2">log₂</button>
+            <button class="scientific" data-operation="exp">eˣ</button>
+            <button class="scientific" data-operation="pow10">10ˣ</button>
+            <button class="scientific" data-operation="pow2">2ˣ</button>
+            
+            <!-- ROW 7: Numbers 7-9 with additional functions -->
+            <button class="scientific" data-operation="reciprocal">¹⁄ₓ</button>
+            <button class="number" data-number="7">7</button>
+            <button class="number" data-number="8">8</button>
+            <button class="number" data-number="9">9</button>
+            <button class="scientific" data-operation="factorial">x!</button>
+            <button class="operator" data-operation="-">−</button>
+            
+            <!-- ROW 8: Numbers 4-6 -->
+            <button class="scientific" data-operation="abs">|x|</button>
+            <button class="number" data-number="4">4</button>
+            <button class="number" data-number="5">5</button>
+            <button class="number" data-number="6">6</button>
+            <button class="scientific" data-operation="mod">mod</button>
+            <button class="operator" data-operation="+">+</button>
+            
+            <!-- ROW 9: Numbers 1-3 -->
+            <button class="special" data-action="angle-toggle">Rad/Deg</button>
+            <button class="number" data-number="1">1</button>
+            <button class="number" data-number="2">2</button>
+            <button class="number" data-number="3">3</button>
+            <button class="scientific" data-operation="rand">Rand</button>
+            <button class="operator" data-operation="%">%</button>
+            
+            <!-- ROW 10: Zero, Decimal, Equals -->
+            <button class="scientific" data-operation="npr">nPr</button>
+            <button class="number span-2" data-number="0">0</button>
+            <button class="number" data-number=".">.</button>
+            <button class="scientific" data-operation="plus-minus">±</button>
+            <button class="equals span-2" data-operation="=">=</button>
+            
+            <!--  ADVANCED FUNCTIONS SECTION -->
+            <div class="advanced-functions hidden">
+                <button class="statistical" data-operation="mean">Mean</button>
+                <button class="statistical" data-operation="stddev">StdDev</button>
+                <button class="statistical" data-operation="sum">Σ</button>
+                <button class="statistical" data-operation="variance">Var</button>
+                <button class="statistical" data-operation="ncr">nCr</button>
+                <button class="statistical" data-action="clear-stats">Clear Stats</button>
+            </div>
+        </div>
+        
+        <!-- FOOTER SECTION -->
+        <div class="calculator-footer">
+            Scientific Calculator v2.0 - Complete Edition
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT CODE -->
+    <script src="script.js">
+    </script>
+</body>
+</html>
